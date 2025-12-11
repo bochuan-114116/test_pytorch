@@ -1,0 +1,18 @@
+# PyTorch CIFAR10图像分类项目依赖包
+
+# 深度学习框架
+torch>=1.9.0
+torchvision>=0.10.0
+
+# 可视化
+tensorboard>=2.6.0
+matplotlib>=3.3.4
+
+# 图像处理
+Pillow>=8.3.1
+
+# 数据处理
+numpy>=1.19.5
+
+# 其他工具
+tqdm>=4.62.0  # 进度条（可选，用于更好的训练进度显示）

@@ -1,0 +1,107 @@
+========================================
+CIFAR10 图像分类项目 - 快速开始指南
+========================================
+
+项目位置：
+d:\Learn\工程项目\test_pytorch\cifar10_project
+
+数据集位置：
+d:\Learn\工程项目\test_pytorch\dataset
+
+
+【步骤1】打开终端（PowerShell或CMD）
+进入项目目录：
+cd "d:\Learn\工程项目\test_pytorch\cifar10_project"
+
+
+【步骤2】安装依赖包
+pip install -r requirements.txt
+
+或者逐个安装：
+pip install torch>=1.9.0
+pip install torchvision>=0.10.0
+pip install tensorboard>=2.6.0
+pip install matplotlib>=3.3.4
+pip install Pillow>=8.3.1
+pip install numpy>=1.19.5
+pip install tqdm>=4.62.0
+
+
+【步骤3】开始训练模型（三种方式任选一种）
+
+方式1：命令行训练（推荐）
+python cifar10_main.py --mode train --epochs 10 --batch_size 128
+
+方式2：快速训练（在Python中）
+python -c "from cifar10_main import quick_train; quick_train()"
+
+方式3：交互式示例
+python example_usage.py
+
+
+【步骤4】查看训练过程（可选）
+在另一个终端窗口中运行：
+tensorboard --logdir=./runs
+
+然后在浏览器中打开：http://localhost:6006
+
+
+【步骤5】测试训练好的模型
+python cifar10_main.py --mode test
+
+
+【步骤6】预测单张图片（可选）
+python cifar10_main.py --mode predict --image_path "图片路径"
+
+
+========================================
+常用命令参数说明
+========================================
+
+训练参数：
+--epochs 10          # 训练轮数
+--batch_size 128     # 批次大小
+--lr 0.01           # 学习率
+--momentum 0.9      # 动量
+--data_dir ../dataset  # 数据集目录（相对于cifar10_project）
+
+示例（自定义参数训练）：
+python cifar10_main.py --mode train --epochs 20 --batch_size 64 --lr 0.001 --data_dir ../dataset
+
+
+========================================
+重要说明
+========================================
+
+1. 数据集路径：
+   默认数据集路径是 ./dataset
+   但实际数据集在上级目录，运行时需要指定：
+   --data_dir ../dataset
+
+2. 训练完成后，模型保存在：
+   ./checkpoints/best_model.pth    (最佳模型)
+   ./checkpoints/final_model.pth   (最终模型)
+
+3. TensorBoard日志保存在：
+   ./runs/
+
+4. 预期性能：
+   - 训练10个epoch约需10-15分钟（GPU）
+   - 测试准确率约75-80%
+
+
+========================================
+故障排除
+========================================
+
+Q: 找不到CIFAR10数据集？
+A: 运行时添加参数 --data_dir ../dataset
+
+Q: 显存不足？
+A: 减小batch_size，如：--batch_size 64
+
+Q: 想要更高准确率？
+A: 增加训练轮数，如：--epochs 20
+
+
+详细文档请查看：CIFAR10_README.md
